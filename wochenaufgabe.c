@@ -57,12 +57,9 @@ int main(int argc, char *argv[])
 
     // Solange das Ende der Datei noch nicht erreicht wurde
     while (zeichen != EOF)
-
-    // Aktuelles Zeichen als letztes gelesenes Zeichen speichern
-        letztesZeichen = zeichen;
     {
-        // Aktuelles Zeichen ausgeben
-        printf("%c", zeichen);
+    // Aktuelles Zeichen als letztes gelesenes Zeichen speichern
+        letztesZeichen = zeichen;       
 
         anzahlZeichen++;
 
@@ -75,7 +72,7 @@ int main(int argc, char *argv[])
 
     // Wenn das aktuelle Zeichen ein Leerzeichen
     // oder ein Zeilenumbruch ist
-    if(zeichen == ' ' || zeichen == '\n')
+    if(zeichen == ' ' || zeichen == '\n' || zeichen == '\t')
     {
         imWort = 0;
     }
@@ -102,19 +99,17 @@ int main(int argc, char *argv[])
     {
         zeilen++;
     }
-    // Wenn die Datei nicht leer ist,
-    // wird die letzte Zeile zusätzlich gezählt
-    if (anzahlZeichen > 0 && letztesZeichen != '\n')
-    {
-        zeilen++;
-    }
+    // Anzahl der Zeichen ausgeben
     printf("\nAnzahl der Zeichen: %d\n", anzahlZeichen);
 
     // Anzahl der Zeilen ausgeben
-    printf("Anzahl der Zeilen: %d", zeilen);
+    printf("Anzahl der Zeilen: %d\n", zeilen);
 
     // Anzahl der Wörter ausgeben
-    printf("Anzahl der Woerter: %d", woerter);
+    printf("Anzahl der Woerter: %d\n", woerter);
+
+    // Datei schließen
+    fclose(datei);
 
     return 0;
 }

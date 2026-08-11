@@ -41,23 +41,70 @@ int main(int argc, char *argv[])
     // Zähler für die Anzahl der Zeilen
     int zeilen = 0;
 
+    // Zähler für die Anzahl der Wörter
+    int woerter = 0;
+
+    // Merkt sich, ob wir uns gerade in einem Wort befinden
+    // 0 = nicht im Wort
+    // 1 = im Wort
+    int imWort = 0;
+
+    // Speichert immer das zuletzt gelesene Zeichen
+    int letztesZeichen = 0;
+
     // Liest das erste Zeichen aus der Datei
     zeichen = fgetc(datei);
 
     // Solange das Ende der Datei noch nicht erreicht wurde
     while (zeichen != EOF)
+
+    // Aktuelles Zeichen als letztes gelesenes Zeichen speichern
+        letztesZeichen = zeichen;
     {
         // Aktuelles Zeichen ausgeben
         printf("%c", zeichen);
 
         anzahlZeichen++;
 
+    // Zeilenzähler um 1 erhöhen
+    if(zeichen == '\n')
+    {
+        // Zeilenzähler um 1 erhöhen
+        zeilen++;
+    }
+
+    // Wenn das aktuelle Zeichen ein Leerzeichen
+    // oder ein Zeilenumbruch ist
+    if(zeichen == ' ' || zeichen == '\n')
+    {
+        imWort = 0;
+    }
+    else 
+    {
+        // Wenn wir vorher noch nicht in einem Wort waren,
+        // beginnt jetzt ein neues Wort
+        if (imWort == 0)
+        {
+            // Wortzähler erhöhen
+            woerter++;
+             // Merken, dass wir jetzt in einem Wort sind
+             imWort = 1;
+
+        }
+    }
         // Nächstes Zeichen aus der Datei lesen
         zeichen = fgetc(datei);
     }
+     // Wenn die Datei nicht leer ist
+    // UND das letzte Zeichen kein Zeilenumbruch war,
+    // muss die letzte Zeile noch zusätzlich gezählt werden
+    if(anzahlZeichen > 0 && letztesZeichen != '\n')
+    {
+        zeilen++;
+    }
     // Wenn die Datei nicht leer ist,
     // wird die letzte Zeile zusätzlich gezählt
-    if (anzahlZeichen > 0)
+    if (anzahlZeichen > 0 && letztesZeichen != '\n')
     {
         zeilen++;
     }
@@ -65,6 +112,9 @@ int main(int argc, char *argv[])
 
     // Anzahl der Zeilen ausgeben
     printf("Anzahl der Zeilen: %d", zeilen);
+
+    // Anzahl der Wörter ausgeben
+    printf("Anzahl der Woerter: %d", woerter);
 
     return 0;
 }

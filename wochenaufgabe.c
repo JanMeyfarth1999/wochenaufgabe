@@ -38,11 +38,14 @@ int main(int argc, char *argv[])
     // Zähler für die Anzahl der Zeichen
     int anzahlZeichen = 0;
 
+    // Zähler für die Anzahl der Zeilen
+    int zeilen = 0;
+
     // Liest das erste Zeichen aus der Datei
     zeichen = fgetc(datei);
 
     // Solange das Ende der Datei noch nicht erreicht wurde
-    while (zeichen != EOF) 
+    while (zeichen != EOF)
     {
         // Aktuelles Zeichen ausgeben
         printf("%c", zeichen);
@@ -51,10 +54,17 @@ int main(int argc, char *argv[])
 
         // Nächstes Zeichen aus der Datei lesen
         zeichen = fgetc(datei);
-
+    }
+    // Wenn die Datei nicht leer ist,
+    // wird die letzte Zeile zusätzlich gezählt
+    if (anzahlZeichen > 0)
+    {
+        zeilen++;
     }
     printf("\nAnzahl der Zeichen: %d\n", anzahlZeichen);
 
-    
+    // Anzahl der Zeilen ausgeben
+    printf("Anzahl der Zeilen: %d", zeilen);
+
     return 0;
 }
